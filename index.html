@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ربيع | مونتاج ريلز وموشن جرافيك</title>
+<meta name="description" content="مونتاج ريلز وموشن جرافيك لأي مجال. شاهد الأعمال وراسل ربيع على واتساب.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ربيع | مونتاج ريلز وموشن جرافيك">
+<meta property="og:description" content="ريلز وموشن جرافيك لأي موضوع. شاهد الأعمال.">
+<meta property="og:url" content="https://rabie-motion.github.io/">
+<meta property="og:image" content="https://rabie-motion.github.io/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F5F2">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--paper:#F6F5F2;--ink:#11131A;--blue:#2A3CFF;--deep:#141FE6;--orange:#FF5A1F;--soft:#4A4F5E}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.75 Alexandria,"Segoe UI",Tahoma,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol{margin:0;padding:0}
+h1,h2{font-weight:800;line-height:1.4;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,54px)}
+a{color:inherit}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--orange);outline-offset:4px;border-radius:8px}
+.band{position:relative;overflow:hidden;padding-block:clamp(64px,9vw,128px);padding-inline:max(5vw,18px)}
+.in{position:relative;max-width:1200px;margin-inline:auto}
+.lead{font-size:clamp(17px,1.5vw,20px);max-width:34em}
+
+/* two colours slowly turning round each other, as in the films */
+.turn{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.turn i{position:absolute;left:50%;top:50%;width:190vmax;height:190vmax;margin:-95vmax 0 0 -95vmax;animation:turn 48s linear infinite}
+.paper i{background:radial-gradient(circle at 34% 40%,#7d8aff 0,#7d8aff00 25%),radial-gradient(circle at 66% 62%,#fff 0,#fff0 26%)}
+.night i{background:radial-gradient(circle at 62% 38%,#2436ff 0,#2436ff00 24%)}
+.sea i{background:radial-gradient(circle at 36% 38%,#070b5c 0,#070b5c00 26%),radial-gradient(circle at 64% 62%,#6b7aff 0,#6b7aff00 26%)}
+@keyframes turn{to{transform:rotate(360deg)}}
+
+header{position:absolute;inset:0 0 auto;z-index:3;padding:max(22px,env(safe-area-inset-top)) max(5vw,18px) 22px}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mark{display:flex;align-items:center;gap:14px;text-decoration:none}
+.lg{overflow:visible;flex:none;--a:var(--blue);--b:var(--orange)}
+.mark .lg{width:44px;height:44px}.mark .word{height:46px;width:91px}
+footer .mark .lg{--a:#fff;width:34px;height:34px}footer .mark .word{height:38px;width:75px}footer .mark .latin{height:19px;width:146px}
+nav{display:flex;gap:26px;font-weight:500;font-size:16px}
+nav a{text-decoration:none;padding-block:10px}
+nav a:hover{color:var(--deep)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:12px 28px;border-radius:16px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;transition:transform .2s,background .2s}
+.btn:hover{background:var(--deep);transform:translateY(-2px)}
+.btn svg{width:24px;height:24px;flex:none}
+.link{display:inline-flex;align-items:center;min-height:56px;padding-inline:8px;font-weight:700;text-underline-offset:8px;text-decoration-thickness:2px}
+
+.hero{padding-top:clamp(112px,12vw,150px);padding-bottom:clamp(56px,7vw,96px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+h1{font-size:clamp(34px,4.5vw,62px)}
+.hero .lead{margin-top:24px}
+.act{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:34px}
+
+/* the film taken apart into its layers */
+.film{position:relative;width:min(100%,330px);margin-inline:auto;aspect-ratio:9/16;perspective:1500px;transform:translateX(34px)}
+.pile{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(var(--ry,16deg)) rotateX(var(--rx,3deg));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.sheet{position:absolute;inset:0;border-radius:26px;transform:translate3d(calc(var(--n)*var(--sx,-38px)),0,calc(var(--n)*-70px))}
+.sheet span{position:absolute;left:8px;bottom:22px;font-size:14px;font-weight:700;line-height:1;writing-mode:vertical-rl;color:#fff}
+.sheet video{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block;background:var(--ink)}
+.film .see{position:absolute;inset:auto 0 -74px;display:flex;justify-content:center}
+.see button{white-space:nowrap;min-height:48px;padding-inline:14px;font-weight:700;font-size:16px;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}
+
+
+.head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(32px,4.5vw,60px)}
+.work{background:#0B0D15;color:#fff}
+.row{display:grid;align-items:start;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,44px)}
+.card{display:block;width:100%;text-align:start}
+.shot{display:block;position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#0005}
+.shot video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.card:hover video{transform:scale(1.035)}
+.play{position:absolute;right:14px;bottom:14px;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--ink);transition:background .2s,color .2s}
+.play svg{width:20px;height:20px}
+.card:hover .play{background:var(--orange)}
+.card b{display:block;margin-top:16px;font-size:clamp(17px,1.5vw,20px);line-height:1.45}
+.card small{display:block;min-height:3.4em;margin-top:4px;font-size:15px;line-height:1.7;opacity:.84}
+
+.how{background:var(--blue);color:#fff}
+.how ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,64px);margin-top:clamp(36px,5vw,64px)}
+.how li{border-top:3px solid #fff;padding-top:22px}
+.how h3{font-size:clamp(22px,2.2vw,28px);font-weight:800;line-height:1.4;margin-bottom:8px}
+
+.end .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
+.end h2{font-size:clamp(36px,5.4vw,72px)}
+.end .lead{margin-top:24px}
+.num{direction:ltr;unicode-bidi:isolate;font-weight:700;white-space:nowrap}
+.end .lg{width:clamp(120px,19vw,240px);aspect-ratio:1;margin:clamp(24px,4vw,56px)}
+footer{background:var(--ink);color:#fff;padding:30px max(5vw,18px)}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;align-items:center}
+footer .mark span{font-weight:700;font-size:18px}
+
+dialog{border:0;padding:0;margin:auto;background:none;color:#fff;max-width:none;max-height:none;width:100%;height:100%}
+dialog::backdrop{background:#06070bf0}
+.view{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;padding:max(14px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom));justify-items:center}
+.top{width:min(100%,760px);display:flex;justify-content:space-between;align-items:center;gap:16px;font-weight:700}
+.view video{max-width:100%;width:auto;height:100%;min-height:0;border-radius:16px;background:#000}
+.ic{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#ffffff22;flex:none}
+.ic:hover{background:#ffffff40}.ic svg{width:22px;height:22px}
+.nx{display:flex;gap:14px}
+
+@media(max-width:900px){
+.hero .in{grid-template-columns:minmax(0,1fr);gap:44px}
+.film{width:min(62vw,280px);margin-bottom:64px}
+.head,.end .in{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:640px){.row{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 14px}.card:first-child:nth-last-child(odd){grid-column:1/-1}
+}
+@media(max-width:900px){
+.how ol{grid-template-columns:minmax(0,1fr)}
+.end .lg{order:-1}
+}
+@media(min-width:901px) and (max-width:1320px){.film{--sx:clamp(-30px,-2.3vw,-18px);width:min(82%,310px);margin-inline:0 auto;transform:translateX(36px)}}
+@media(max-width:480px){.film{--sx:-16px;margin-inline:0 auto;transform:none}.sheet span{left:5px;font-size:13px}nav a:first-child{display:none}.shot{border-radius:16px}.play{width:44px;height:44px;right:10px;bottom:10px}.act .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="word" viewBox="0 -480 1866 946"><path fill="currentColor" d="M362 456C296.6 456 237.4 445.5 184 424.5C130.6 403.5 88.1 373 56.5 333C24.9 293 9 244 9 186C9 151.4 14 119.5 24 90.5C34 61.5 49.9 34.5 71.5 9.5C93.1 -15.5 120.9 -39.1 154.5 -61.5C188.1 -83.9 228.4 -105.6 275 -127L388 -46C342 -22 302.6 1.5 270 24.5C237.4 47.5 212.5 71 195.5 95C178.5 119 170 145.6 170 175C170 199 178.5 220.4 195.5 239C212.5 257.6 237.4 272.4 270 283C302.6 293.6 342.4 299 389 299C438.4 299 480.9 296.1 516.5 290.5C552.1 284.9 584.4 278.6 613 272L651 402C609 419.4 570.6 431.9 536 439.5C501.4 447.1 469.6 451.9 441 453.5C412.4 455.1 386 456 362 456L362 456ZM353 -170C367 -180.6 379.5 -191.5 390.5 -202.5C401.5 -213.5 410.4 -224.9 417 -236.5C423.6 -248.1 427 -259.4 427 -270C427 -276 424.6 -282.5 420 -289.5C415.4 -296.5 407.9 -302.4 397.5 -307C387.1 -311.6 373 -314 355 -314C337.6 -314 316.6 -312.9 292 -310.5C267.4 -308.1 245.4 -304.4 226 -299L319 -202C326.4 -195.4 332.6 -189.6 338 -185C343.4 -180.4 348.4 -175.4 353 -170L353 -170ZM626 0C579.4 0 538.4 -0.5 503 -1.5C467.6 -2.5 435.4 -6.1 406 -12.5C376.6 -18.9 347.5 -29.9 318.5 -45.5C289.5 -61.1 258 -84 224 -114L98 -223L98 -418C120.6 -428 147.1 -436.9 177.5 -444.5C207.9 -452.1 238.6 -458.4 270 -463C301.4 -467.6 329.6 -470 355 -470C398.4 -470 437.6 -464.4 473 -453C508.4 -441.6 536.4 -424.4 557 -401C577.6 -377.6 588 -347.6 588 -311C588 -291.6 584.9 -272.6 578.5 -254C572.1 -235.4 563 -217.5 551 -200.5C539 -183.5 523.6 -168 505 -154C519.6 -155.4 529.5 -156.1 534.5 -156.5C539.5 -156.9 543.4 -157 546 -157L647 -157L647 0L626 0ZM647 0L647 -157L809 -157C811.6 -168.4 814 -183.6 816 -203C818 -222.4 819.6 -241.9 821 -261.5C822.4 -281.1 822.6 -297.6 822 -311L1010 -377C998 -328.4 986.1 -282.9 974.5 -240.5C962.9 -198.1 949.1 -157.5 933.5 -118.5C917.9 -79.5 897.6 -40 873 0L647 0ZM1067 0C1021 0 982 -4.5 950 -13.5C918 -22.5 891.5 -33.1 870.5 -45.5C849.5 -57.9 831.4 -69.4 816 -80L899 -179C909 -174.4 920.4 -170.4 933 -167C945.6 -163.6 959.6 -161.1 975 -159.5C990.4 -157.9 1006.6 -157 1024 -157L1089 -157L1089 0L1067 0ZM647 -157L657 -157L657 0L647 0C627 0 617 -26 617 -78C617 -130.6 627 -157 647 -157L647 -157ZM1089 0L1089 -157L1265 -157C1259.6 -180.4 1249.4 -206.4 1234 -235C1218.6 -263.6 1199.4 -292.6 1176 -322L1320 -469C1340 -431 1357.4 -389.4 1372 -344C1386.6 -298.6 1394.1 -247.9 1394.5 -191.5C1394.9 -135.1 1382.6 -71.4 1358 0L1089 0ZM1089 -157L1099 -157L1099 0L1089 0C1069 0 1059 -26 1059 -78C1059 -130.6 1069 -157 1089 -157L1089 -157ZM1560 256C1530 256 1497.5 250.4 1462.5 239C1427.5 227.6 1394 207.6 1362 179L1412 78C1434.6 86.6 1456 92.4 1476 95C1496 97.6 1514 99 1530 99C1568 99 1600.6 92.4 1628 79C1655.4 65.6 1676.5 46.4 1691.5 21C1706.5 -4.4 1714 -34.6 1714 -70C1714 -87.4 1709.9 -104.5 1701.5 -121.5C1693.1 -138.5 1679 -159.5 1659 -184.5C1639 -209.5 1612 -242.4 1578 -283L1706 -440C1741.4 -391.4 1770 -346.4 1792 -305C1814 -263.6 1830.1 -224.9 1840.5 -188.5C1850.9 -152.1 1856 -116.4 1856 -81C1856 -56.4 1853 -29 1847 1C1841 31 1831.1 60.9 1817.5 90.5C1803.9 120.1 1785.6 147.5 1763 172.5C1740.4 197.5 1712.1 217.6 1678.5 233C1644.9 248.4 1605.4 256 1560 256L1560 256ZM784 269L679 162L778 56L883 162L784 269ZM960 269L855 162L955 56L1060 162L960 269Z"/><path fill="#FF5A1F" d="M1259 269L1153 162L1254 56L1359 162L1259 269Z"/></symbol><symbol id="latin" viewBox="80 -790 6240 815"><path fill="currentColor" d="M96 0L96 -706L398.1 -706C439.1 -706 476.9 -695.9 511.4 -675.6C545.9 -655.5 573.5 -628.1 594 -593.6C614.5 -559.1 624.8 -520.4 624.8 -477.5C624.8 -438.4 614.5 -402.1 593.9 -368.5C573.3 -334.9 546 -308 511.9 -287.9C477.9 -267.8 439.9 -257.8 398.1 -257.8L221.9 -257.8L221.9 0L96 0ZM507.9 0L329.4 -326.4L453.1 -354.3L652.1 1L507.9 0ZM221.9 -379.6L407.9 -379.6C424.9 -379.6 440 -383.8 453.5 -392.3C466.9 -400.8 477.5 -412.6 485.3 -427.9C493 -443.1 496.9 -460 496.9 -478.5C496.9 -499.4 492 -517.6 482.3 -533.3C472.5 -549 458.6 -561.4 440.8 -570.5C422.9 -579.6 402.8 -584.1 380.5 -584.1L221.9 -584.1L221.9 -379.6ZM1070.5 0L1070.5 -345.3C1070.5 -370.8 1061.3 -391.6 1042.6 -407.9C1024 -424.1 1000.4 -432.3 971.8 -432.3C944.6 -432.3 920.1 -426.6 898.3 -415.6C876.4 -404.5 854.1 -386.1 831.4 -360.6L754.9 -436C788.1 -474.9 823.3 -502.9 860.3 -519.8C897.1 -536.8 936.9 -545.3 979.5 -545.3C1020.1 -545.3 1055.6 -538.3 1085.9 -524.5C1116.3 -510.8 1139.8 -490.4 1156.5 -463.5C1173.3 -436.6 1181.6 -404.4 1181.6 -366.8L1181.6 0L1070.5 0ZM926.6 9.8C891.5 9.8 860.3 2.9 832.6 -10.9C805 -24.6 783.1 -43.9 766.8 -68.6C750.4 -93.4 742.1 -122.5 742.1 -156C742.1 -184.9 747.4 -210.5 757.9 -233C768.4 -255.4 783.9 -273.8 804.3 -288.4C824.8 -302.9 850 -313.9 880.1 -321.4C910.4 -328.8 944.8 -332.5 983.5 -332.5L1136.6 -332.5L1126.6 -232.3L970.8 -232.3C952.1 -232.3 935.6 -230.6 921 -227.1C906.5 -223.8 894.5 -218.8 884.9 -212.1C875.4 -205.4 868.4 -197.8 863.9 -189.1C859.5 -180.6 857.3 -170.3 857.3 -158C857.3 -145.5 860.4 -134.6 866.5 -125.5C872.6 -116.3 881 -109.1 891.9 -104C902.6 -98.9 915.5 -96.3 930.5 -96.4C953 -96.3 974.3 -100.1 994.3 -107.9C1014.1 -115.5 1032 -126.1 1047.9 -139.8C1063.6 -153.4 1079.3 -170.3 1094.9 -190.5L1126.8 -113.9C1111.3 -86.9 1093 -64.8 1072.1 -47.1C1051.3 -29.6 1028.5 -15.8 1003.9 -5.5C979.4 4.8 953.6 9.8 926.6 9.8L926.6 9.8ZM1580.4 9.8C1557 9.8 1533.9 6 1510.9 -1.5C1488 -9 1467.3 -19 1448.6 -31.6C1430 -44.1 1414.3 -58.1 1401.4 -73.9C1388.5 -89.5 1379.8 -108.1 1375.3 -129.6L1420.8 -148.4L1420.8 -2.9L1299.9 -2.9L1299.9 -745.1L1420.8 -745.1L1420.8 -397L1385.1 -410.6C1388.8 -431.9 1396.6 -450.1 1408.5 -465.1C1420.4 -480.3 1435.4 -493.8 1453.5 -505.6C1471.5 -517.5 1491.3 -527.1 1512.5 -534.4C1533.9 -541.6 1555.5 -545.3 1577.4 -545.3C1625.5 -545.3 1668.4 -533.3 1706 -509.4C1743.6 -485.4 1773.3 -452.6 1795 -410.9C1816.6 -369.1 1827.5 -321.8 1827.5 -268.8C1827.5 -215.5 1816.9 -167.9 1795.5 -125.9C1774.1 -83.9 1744.8 -50.8 1707.1 -26.5C1669.6 -2.3 1627.4 9.8 1580.4 9.8L1580.4 9.8ZM1563.6 -102.3C1591.9 -102.3 1616.9 -109.4 1638.8 -123.6C1660.6 -137.9 1678 -157.6 1691 -182.6C1704 -207.6 1710.5 -236.4 1710.5 -268.8C1710.5 -300.3 1704.1 -328.6 1691.5 -353.6C1678.8 -378.6 1661.5 -398.3 1639.6 -412.3C1617.6 -426.3 1592.4 -433.3 1563.6 -433.3C1534.9 -433.3 1509.5 -426.1 1487.5 -412.1C1465.6 -398.1 1448.1 -378.6 1435.3 -353.8C1422.4 -328.9 1415.9 -300.5 1415.9 -268.8C1415.9 -236.1 1422.4 -207.4 1435.3 -182.5C1448.1 -157.5 1465.6 -137.9 1487.5 -123.6C1509.4 -109.4 1534.8 -102.3 1563.6 -102.3L1563.6 -102.3ZM1946.6 0L1946.6 -534.4L2067.5 -534.4L2067.5 0L1946.6 0ZM2005.6 -628.3C1981.4 -628.3 1962.4 -634.8 1948.6 -647.8C1934.9 -660.6 1928 -678.8 1928 -702C1928 -723.6 1935 -741.3 1949.1 -755C1963.3 -768.6 1982 -775.5 2005.6 -775.5C2029.8 -775.5 2048.6 -769 2062.5 -755.9C2076.4 -742.9 2083.3 -724.9 2083.3 -702C2083.3 -680.3 2076.3 -662.5 2062.1 -648.9C2048 -635.1 2029.1 -628.3 2005.6 -628.3L2005.6 -628.3ZM2458.3 9.8C2403.4 9.8 2354.8 -1.9 2312.5 -25.3C2270.1 -48.6 2236.9 -80.6 2212.9 -121.4C2188.8 -162 2176.8 -208.9 2176.8 -261.9C2176.8 -303.8 2183.5 -341.8 2197 -376.3C2210.4 -410.6 2229.3 -440.5 2253.5 -466.1C2277.6 -491.8 2306.6 -511.4 2340.1 -525.4C2373.8 -539.3 2410.1 -546.1 2449.4 -546.3C2483.9 -546.1 2516.3 -539.5 2546.4 -526.1C2576.6 -512.8 2602.6 -494.6 2624.8 -471.5C2646.8 -448.5 2663.8 -421.1 2675.6 -389.4C2687.5 -357.8 2693.1 -323.3 2692.5 -286.1L2691.3 -233.3L2253.5 -233.3L2228.6 -333.5L2604.5 -333.5L2569.8 -297L2569.8 -329.5C2568 -349.3 2561.4 -366.9 2550 -382.5C2538.5 -398.1 2524 -410.5 2506.5 -419.6C2488.9 -428.6 2469.9 -433.3 2449.4 -433.3C2415.9 -433.3 2387.8 -427 2365.3 -414.5C2342.8 -402 2325.6 -383.8 2314 -359.6C2302.5 -335.5 2296.6 -305.3 2296.6 -268.8C2296.6 -234.4 2303.8 -204.8 2317.9 -179.9C2331.9 -155.1 2351.9 -135.9 2377.6 -122.5C2403.4 -109 2433.5 -102.3 2468 -102.3C2492.4 -102.3 2514.8 -106.3 2535.4 -114.3C2556 -122.3 2581.5 -137.9 2611.8 -161.1L2671.1 -78.4C2652.9 -58.1 2632 -41.9 2608.6 -29.8C2585.3 -17.5 2560.6 -7.9 2534.8 -0.8C2508.8 6.3 2483.3 9.8 2458.3 9.8L2458.3 9.8ZM3099.8 0L3099.8 -706L3219.3 -706L3473.6 -279.4L3403.6 -280.6L3660.9 -706L3774.5 -706L3774.5 0L3648.6 0L3648.6 -291.3C3648.6 -350.4 3650.1 -403.8 3653.1 -451.3C3656.1 -498.9 3663.1 -548.5 3674.1 -600.3L3702 -552.6L3472.9 -197L3397.1 -197L3175.3 -548.1L3198.4 -600.3C3210.5 -551.3 3218.1 -503 3221.1 -455.6C3224.1 -408.3 3225.6 -353.5 3225.6 -291.3L3225.6 0L3099.8 0ZM4179.8 9.8C4127.4 9.8 4080.8 -2.3 4039.8 -26.3C3998.9 -50.3 3966.5 -83.1 3942.8 -124.9C3919 -166.6 3907.1 -214.3 3907.1 -267.8C3907.1 -321.1 3919 -368.6 3942.8 -410.4C3966.4 -452 3998.9 -485 4039.9 -509.1C4081 -533.1 4127.6 -545.3 4179.8 -545.3C4231.1 -545.3 4277.4 -533.1 4318.5 -509.1C4359.5 -485 4392 -452 4415.8 -410.3C4439.5 -368.4 4451.5 -320.9 4451.5 -267.8C4451.5 -214.5 4439.5 -166.9 4415.8 -125C4391.9 -83.3 4359.5 -50.3 4318.6 -26.3C4277.6 -2.3 4231.4 9.8 4179.8 9.8L4179.8 9.8ZM4179.8 -102.3C4208.5 -102.3 4234.1 -109.4 4256.8 -123.8C4279.4 -138.1 4297.3 -157.8 4310.1 -182.8C4323 -207.6 4329.3 -235.9 4328.5 -267.6C4329.3 -300 4323 -328.8 4310.1 -353.6C4297.3 -378.5 4279.4 -398 4256.8 -412.1C4234.1 -426.1 4208.4 -433.3 4179.8 -433.3C4151 -433.3 4125.1 -426 4102.1 -411.6C4079.1 -397.3 4061.3 -377.5 4048.3 -352.6C4035.4 -327.8 4029.3 -299.4 4029.9 -267.8C4029.3 -235.9 4035.4 -207.6 4048.3 -182.6C4061.3 -157.8 4079.1 -138 4102 -123.8C4124.9 -109.4 4150.9 -102.3 4179.8 -102.3L4179.8 -102.3ZM4617.3 0L4617.3 -665.8L4738.3 -665.8L4738.3 0L4617.3 0ZM4510.5 -416.5L4510.5 -534.4L4857.8 -534.4L4857.8 -416.5L4510.5 -416.5ZM4954.4 0L4954.4 -534.4L5075.3 -534.4L5075.3 0L4954.4 0ZM5457.1 9.8C5404.8 9.8 5358.1 -2.3 5317.1 -26.3C5276.3 -50.3 5243.9 -83.1 5220.1 -124.9C5196.4 -166.6 5184.5 -214.3 5184.5 -267.8C5184.5 -321.1 5196.4 -368.6 5220.1 -410.4C5243.8 -452 5276.3 -485 5317.3 -509.1C5358.4 -533.1 5405 -545.3 5457.1 -545.3C5508.5 -545.3 5554.8 -533.1 5595.9 -509.1C5636.9 -485 5669.4 -452 5693.1 -410.3C5716.9 -368.4 5728.9 -320.9 5728.9 -267.8C5728.9 -214.5 5716.9 -166.9 5693.1 -125C5669.3 -83.3 5636.9 -50.3 5596 -26.3C5555 -2.3 5508.8 9.8 5457.1 9.8L5457.1 9.8ZM5457.1 -102.3C5485.9 -102.3 5511.5 -109.4 5534.1 -123.8C5556.8 -138.1 5574.6 -157.8 5587.5 -182.8C5600.4 -207.6 5606.6 -235.9 5605.9 -267.6C5606.6 -300 5600.4 -328.8 5587.5 -353.6C5574.6 -378.5 5556.8 -398 5534.1 -412.1C5511.5 -426.1 5485.8 -433.3 5457.1 -433.3C5428.4 -433.3 5402.5 -426 5379.5 -411.6C5356.5 -397.3 5338.6 -377.5 5325.6 -352.6C5312.8 -327.8 5306.6 -299.4 5307.3 -267.8C5306.6 -235.9 5312.8 -207.6 5325.6 -182.6C5338.6 -157.8 5356.5 -138 5379.4 -123.8C5402.3 -109.4 5428.3 -102.3 5457.1 -102.3L5457.1 -102.3ZM5831 0L5831 -534.4L5951.9 -534.4L5951.9 -413.3L5914.3 -397C5921.5 -429.8 5935 -456.4 5955.1 -476.8C5975.1 -497.1 5998.8 -513.6 6026.1 -526.3C6053.5 -538.9 6081.5 -545.3 6110.5 -545.3C6151.5 -545.3 6185.9 -537 6213.8 -520.6C6241.8 -504.3 6262.5 -479.5 6276.3 -446.5C6290 -413.5 6296.9 -372.5 6296.9 -323.6L6296.9 0L6176 0L6176 -316.8C6176 -344.6 6172.4 -367.4 6165.1 -385C6158 -402.6 6147.1 -415.5 6132.6 -423.4C6118.1 -431.3 6099.8 -434.5 6077.6 -433.3C6058.9 -433.3 6042 -430.4 6026.9 -424.6C6011.9 -418.9 5998.6 -410.9 5987.4 -400.5C5976.1 -390.1 5967.4 -378.3 5961.1 -365C5955 -351.8 5951.9 -337.3 5951.9 -321.6L5951.9 0L5891.9 0C5883.4 0 5874.9 0 5866.4 0C5857.9 0 5846.1 0 5831 0L5831 0Z"/><path fill="#FF5A1F" d="M5013.4 -628.3C4989.1 -628.3 4970.1 -634.8 4956.4 -647.8C4942.6 -660.6 4935.8 -678.8 4935.8 -702C4935.8 -723.6 4942.8 -741.3 4956.9 -755C4971 -768.6 4989.8 -775.5 5013.4 -775.5C5037.5 -775.5 5056.4 -769 5070.3 -755.9C5084.1 -742.9 5091 -724.9 5091 -702C5091 -680.3 5084 -662.5 5069.9 -648.9C5055.8 -635.1 5036.9 -628.3 5013.4 -628.3L5013.4 -628.3Z"/></symbol>
+<symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.800 6.800 0 0 1-3.400-3c-.3-.4.3-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.300-.8.800-1 1.800-.7 2.800.5 1.600 1.500 2.900 2.800 4 1.900 1.500 3.400 1.900 4.500 1.700.8-.1 1.700-.7 1.900-1.300.2-.7.200-1.200.1-1.300l-.5-.3Z"/></symbol>
+<symbol id="pl" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.200c0-1 1-1.500 1.800-1l11 7a1.200 1.200 0 0 1 0 2l-11 7c-.8.500-1.800 0-1.800-1z"/></symbol>
+</defs></svg>
+
+<header><div class="in">
+  <a class="mark" href="#top" aria-label="ربيع، أول الصفحة"><svg class="lg" viewBox="0 0 100 100" aria-hidden="true"></svg><svg class="word" aria-hidden="true"><use href="#word"/></svg></a>
+  <nav aria-label="أقسام الصفحة"><a href="#how">طريقة العمل</a><a href="#work">الأعمال</a><a href="#contact">تواصل</a></nav>
+</div></header>
+
+<main id="top">
+<section class="band hero"><div class="turn paper"><i></i></div><div class="in">
+  <div>
+    <h1>ريلز وموشن جرافيك لأي موضوع عندك</h1>
+    <p class="lead">أنا ربيع. عندك تصوير جاهز؟ أمنتجه لك. عندك نص أو فكرة فقط؟ أحوّلها إلى فيديو كامل جاهز للنشر.</p>
+    <div class="act"><a class="btn" data-wa href="#contact"><svg aria-hidden="true"><use href="#wa"/></svg>راسلني على واتساب</a><a class="link" href="#work">شاهد الأعمال</a></div>
+  </div>
+  <div class="film" id="film">
+    <div class="pile">
+      <div class="sheet" style="--n:4;background:#11131A"><span>خلفية</span></div>
+      <div class="sheet" style="--n:3;background:#FF5A1F"><span>شخصية</span></div>
+      <div class="sheet" style="--n:2;background:#2A3CFF"><span>كلام</span></div>
+      <div class="sheet" style="--n:1;background:#070B5C"><span>صوت وحركة</span></div>
+      <div class="sheet" style="--n:0"><video id="tour" muted playsinline autoplay preload="auto" poster="videos/promo.jpg" src="videos/promo_loop.mp4" aria-label="مقاطع من أعمال ربيع"></video></div>
+    </div>
+    <div class="see"><button type="button" id="full" data-open="promo">شاهد الفيديو كاملًا بالصوت</button></div>
+  </div>
+</div></section>
+
+<section class="band work" id="work"><div class="turn night"><i></i></div><div class="in">
+  <div class="head"><h2>أحدث الأعمال</h2><p class="lead">كل فيديو هنا مصنوع من الصفر: الفكرة، والرسم، والحركة، والصوت.</p></div>
+  <div class="row" id="row"></div>
+</div></section>
+
+<section class="band how" id="how"><div class="turn sea"><i></i></div><div class="in">
+  <h2>من رسالة إلى فيديو جاهز</h2>
+  <ol>
+    <li><h3>أرسل ما عندك</h3><p>فيديو مصوّر، أو نص، أو مجرد فكرة في سطرين على واتساب.</p></li>
+    <li><h3>نتفق على الشكل</h3><p>نحدد الأسلوب والمدة، وأساعدك في النص إذا احتجت، ولا أبدأ التنفيذ قبل موافقتك.</p></li>
+    <li><h3>تراجع ثم تستلم</h3><p>تشاهد الفيديو بالصوت والحركة، تطلب تعديلاتك، ثم تستلم ملفًا جاهزًا للنشر.</p></li>
+  </ol>
+</div></section>
+
+<section class="band end" id="contact"><div class="turn paper"><i></i></div><div class="in">
+  <div><h2>عندك فيديو أو فكرة؟ الباقي عليّ</h2><p class="lead">واتساب أو اتصال: <a class="num" data-tel href="#contact"></a></p>
+  <div class="act"><a class="btn" data-wa href="#contact"><svg aria-hidden="true"><use href="#wa"/></svg>ابدأ المحادثة</a></div></div>
+  <svg class="lg" viewBox="0 0 100 100" aria-hidden="true"></svg>
+</div></section>
+</main>
+<footer><div class="in"><div class="mark"><svg class="lg" viewBox="0 0 100 100" aria-hidden="true"></svg><svg class="word" role="img" aria-label="ربيع"><use href="#word"/></svg><svg class="latin" role="img" aria-label="Rabie Motion"><use href="#latin"/></svg></div><span>مونتاج ريلز وموشن جرافيك</span></div></footer>
+
+<dialog id="dlg" aria-labelledby="dt"><div class="view">
+  <div class="top"><span id="dt"></span><button class="ic" type="button" id="x" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <video id="v" controls playsinline preload="metadata"></video>
+  <div class="nx"><button class="ic" type="button" id="pv" aria-label="الفيديو السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button class="ic" type="button" id="nt" aria-label="الفيديو التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+</div></dialog>
+
+<script>
+{
+// ---- بيانات التواصل والأعمال: التعديل من هنا ----
+const PHONE='201098308315', SHOW='+20 109 830 8315', HELLO='السلام عليكم ربيع، شاهدت أعمالك وأريد عمل فيديو.';
+// فيديو جديد = سطر جديد هنا، ومعه ثلاثة ملفات في مجلد videos: id.mp4 و id_loop.mp4 و id.jpg
+const WORK=[
+ {id:'promo',t:'فيديو بدون كاميرا',d:'إعلان عن خدمتي، بدون تصوير ولا لقطة واحدة.'},
+ {id:'star_paths',t:'طريقان على شاشة واحدة',d:'لشركة STAR السعودية: شخص يبدأ مشروعه وحده، وآخر معه ستار.'},
+ {id:'star_desk',t:'ملف على المكتب',d:'لشركة STAR السعودية: خطوات التأسيس تتجمع ورقة بعد ورقة في ملف واحد.'}
+];
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('#row').innerHTML=WORK.map(w=>`<button class="card" type="button" data-open="${w.id}"><span class="shot"><video muted loop playsinline preload="none" poster="videos/${w.id}.jpg" src="videos/${w.id}_loop.mp4" tabindex="-1" aria-hidden="true"></video><span class="play"><svg aria-hidden="true"><use href="#pl"/></svg></span></span><b>${w.t}</b><small>${w.d}</small></button>`).join('');
+for(const a of all('[data-wa]')){a.href=`https://wa.me/${PHONE}?text=${encodeURIComponent(HELLO)}`;a.target='_blank';a.rel='noopener'}
+for(const a of all('[data-tel]')){a.href='tel:+'+PHONE;a.textContent=SHOW}
+
+// short silent previews run only while they are on screen
+const loops=all('.shot video,.film video'), seen=new Set(), dlg=$('#dlg'), v=$('#v');
+const run=()=>loops.forEach(e=>{if(seen.has(e)&&!dlg.open&&!still)e.play().catch(()=>{});else e.pause()});
+const eye=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));run()},{threshold:.25});
+loops.forEach(e=>eye.observe(e));
+
+// the film in the hero moves on to another kind of work each time a clip ends
+const TOUR=WORK.map(w=>w.id);let leg=0;
+const next=()=>{const id=TOUR[leg=(leg+1)%TOUR.length],o=$("#tour");o.poster=`videos/${id}.jpg`;o.src=`videos/${id}_loop.mp4`;$("#full").dataset.open=id;run()};
+$("#tour").addEventListener("ended",next);$("#tour").addEventListener("timeupdate",e=>{if(e.target.currentTime>5)next()});
+
+let at=0;
+const show=i=>{at=(i+WORK.length)%WORK.length;const w=WORK[at];$('#dt').textContent=w.t;v.poster=`videos/${w.id}.jpg`;v.src=`videos/${w.id}.mp4`;v.play().catch(()=>{})};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;dlg.showModal();run();show(WORK.findIndex(w=>w.id===b.dataset.open))});
+$('#x').onclick=()=>dlg.close();$('#pv').onclick=()=>show(at-1);$('#nt').onclick=()=>show(at+1);
+dlg.addEventListener('close',()=>{v.pause();v.removeAttribute('src');v.load();run()});
+dlg.addEventListener('click',e=>{if(e.target.classList.contains('view'))dlg.close()});
+
+// ---- the logo: three keyframes circle each other, drift apart, and settle into a play sign, again and again ----
+const LAP=4.6, REST=.26, STEPS=110;               // seconds per round, share of it spent resting as a play sign
+const DOTS=[{a:121.3,r:26.9,c:"--a",j:26,f:1.5,h:0,m:.34,s:-360},{a:-121.3,r:26.9,c:"--a",j:-22,f:1.1,h:1.3,m:.26,s:270},{a:0,r:28,c:"--b",j:30,f:1.8,h:2.4,m:.32,s:450}];
+const place=(d,n)=>{const p=Math.min(1,n/(1-REST)),q=Math.sin(Math.PI*p)**2,w=2*Math.PI*d.f*p+d.h,e=p<.5?2*p*p:1-2*(1-p)*(1-p),
+ a=(d.a+720*e+d.j*q*Math.sin(w))*Math.PI/180,r=d.r*(1+q*(.12+d.m*Math.sin(w*1.3+1))),k=1+.22*q*Math.sin(w+2);
+ return `translate(${(49+r*Math.cos(a)).toFixed(2)}px,${(50+r*Math.sin(a)).toFixed(2)}px) rotate(${(45+d.s*e).toFixed(1)}deg) scale(${k.toFixed(3)})`};
+for(const g of all(".lg")){g.innerHTML=DOTS.map(d=>`<rect x="-15.6" y="-15.6" width="31.2" height="31.2" rx="3.8" style="fill:var(${d.c});transform:${place(d,0)}"/>`).join("");
+ if(!still)[...g.children].forEach((e,i)=>e.animate(Array.from({length:STEPS+1},(_,k)=>({transform:place(DOTS[i],k/STEPS)})),{duration:LAP*1000,iterations:Infinity,delay:900}))}
+
+// the layers lean with the pointer
+if(!still&&matchMedia('(hover:hover)').matches){const f=$('#film'),p=f.querySelector('.pile');addEventListener('pointermove',e=>{if(scrollY>innerHeight)return;p.style.setProperty('--ry',(16+(e.clientX/innerWidth-.5)*16).toFixed(1)+'deg');p.style.setProperty('--rx',(3-(e.clientY/innerHeight-.5)*8).toFixed(1)+'deg')},{passive:true})}
+}
+</script>
+</body>
+</html>
