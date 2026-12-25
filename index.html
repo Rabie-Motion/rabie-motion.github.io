@@ -65,9 +65,15 @@ h1{font-size:clamp(34px,4.5vw,62px)}
 .pile{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(var(--ry,16deg)) rotateX(var(--rx,3deg));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .sheet{position:absolute;inset:0;border-radius:26px;transform:translate3d(calc(var(--n)*var(--sx,-38px)),0,calc(var(--n)*-70px))}
 .sheet span{position:absolute;left:8px;bottom:22px;font-size:14px;font-weight:700;line-height:1;writing-mode:vertical-rl;color:#fff}
-.sheet video{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block;background:var(--ink)}
-.film .see{position:absolute;inset:auto 0 -74px;display:flex;justify-content:center}
-.see button{white-space:nowrap;min-height:48px;padding-inline:14px;font-weight:700;font-size:16px;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}
+.meet{display:block;overflow:hidden;color:#fff;text-align:start;background:var(--deep)}
+.meet img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+.meet .go{position:absolute;right:18px;bottom:20px;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#fff;color:var(--ink);transition:background .2s,color .2s}
+.meet .go::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #fff;animation:ring 2.4s cubic-bezier(.2,.7,.2,1) infinite}
+.meet .go svg{width:24px;height:24px}
+.meet:hover .go{background:var(--orange);color:#fff}
+.meet b{position:absolute;right:90px;left:12px;bottom:49px;transform:translateY(50%);font-weight:800;font-size:20px;line-height:1.4}
+.meet small{display:block;font-weight:500;font-size:14px;line-height:1.5}
+@keyframes ring{from{transform:scale(1);opacity:.8}70%,to{transform:scale(1.5);opacity:0}}
 
 
 .head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(32px,4.5vw,60px)}
@@ -108,7 +114,9 @@ dialog::backdrop{background:#06070bf0}
 
 @media(max-width:900px){
 .hero .in{grid-template-columns:minmax(0,1fr);gap:44px}
-.film{width:min(62vw,280px);margin-bottom:64px}
+.film{width:min(62vw,280px);order:-1}
+.meet .go{width:48px;height:48px;right:14px;bottom:14px}.meet .go svg{width:20px;height:20px}
+.meet b{right:74px;left:6px;bottom:38px;font-size:17px;line-height:1.3;white-space:nowrap}.meet small{font-size:13px;line-height:1.4}
 .head,.end .in{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:640px){.row{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 14px}.card:first-child:nth-last-child(odd){grid-column:1/-1}
@@ -147,9 +155,8 @@ dialog::backdrop{background:#06070bf0}
       <div class="sheet" style="--n:3;background:#FF5A1F"><span>شخصية</span></div>
       <div class="sheet" style="--n:2;background:#2A3CFF"><span>كلام</span></div>
       <div class="sheet" style="--n:1;background:#070B5C"><span>صوت وحركة</span></div>
-      <div class="sheet" style="--n:0"><video id="tour" muted playsinline autoplay preload="auto" poster="videos/promo.jpg" src="videos/promo_loop.mp4" aria-label="مقاطع من أعمال ربيع"></video></div>
+      <button class="sheet meet" type="button" style="--n:0" data-open="intro" aria-label="شغّل الفيديو التعريفي: من أنا وماذا أقدّم"><img src="videos/intro.jpg" width="720" height="1280" alt="ربيع، مونتير ومصمم موشن جرافيك" fetchpriority="high"><i class="go"><svg aria-hidden="true"><use href="#pl"/></svg></i><b>فيديو تعريفي<small>من أنا وماذا أقدّم</small></b></button>
     </div>
-    <div class="see"><button type="button" id="full" data-open="promo">شاهد الفيديو كاملًا بالصوت</button></div>
   </div>
 </div></section>
 
@@ -191,6 +198,7 @@ const WORK=[
  {id:'star_paths',t:'طريقان على شاشة واحدة',d:'لشركة STAR السعودية: شخص يبدأ مشروعه وحده، وآخر معه ستار.'},
  {id:'star_desk',t:'ملف على المكتب',d:'لشركة STAR السعودية: خطوات التأسيس تتجمع ورقة بعد ورقة في ملف واحد.'}
 ];
+const INTRO={id:'intro',t:'فيديو تعريفي: أنا ربيع'}, FILMS=[INTRO,...WORK];
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 $('#row').innerHTML=WORK.map(w=>`<button class="card" type="button" data-open="${w.id}"><span class="shot"><video muted loop playsinline preload="none" poster="videos/${w.id}.jpg" src="videos/${w.id}_loop.mp4" tabindex="-1" aria-hidden="true"></video><span class="play"><svg aria-hidden="true"><use href="#pl"/></svg></span></span><b>${w.t}</b><small>${w.d}</small></button>`).join('');
@@ -198,19 +206,14 @@ for(const a of all('[data-wa]')){a.href=`https://wa.me/${PHONE}?text=${encodeURI
 for(const a of all('[data-tel]')){a.href='tel:+'+PHONE;a.textContent=SHOW}
 
 // short silent previews run only while they are on screen
-const loops=all('.shot video,.film video'), seen=new Set(), dlg=$('#dlg'), v=$('#v');
+const loops=all('.shot video'), seen=new Set(), dlg=$('#dlg'), v=$('#v');
 const run=()=>loops.forEach(e=>{if(seen.has(e)&&!dlg.open&&!still)e.play().catch(()=>{});else e.pause()});
 const eye=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));run()},{threshold:.25});
 loops.forEach(e=>eye.observe(e));
 
-// the film in the hero moves on to another kind of work each time a clip ends
-const TOUR=WORK.map(w=>w.id);let leg=0;
-const next=()=>{const id=TOUR[leg=(leg+1)%TOUR.length],o=$("#tour");o.poster=`videos/${id}.jpg`;o.src=`videos/${id}_loop.mp4`;$("#full").dataset.open=id;run()};
-$("#tour").addEventListener("ended",next);$("#tour").addEventListener("timeupdate",e=>{if(e.target.currentTime>5)next()});
-
 let at=0;
-const show=i=>{at=(i+WORK.length)%WORK.length;const w=WORK[at];$('#dt').textContent=w.t;v.poster=`videos/${w.id}.jpg`;v.src=`videos/${w.id}.mp4`;v.play().catch(()=>{})};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;dlg.showModal();run();show(WORK.findIndex(w=>w.id===b.dataset.open))});
+const show=i=>{at=(i+FILMS.length)%FILMS.length;const w=FILMS[at];$('#dt').textContent=w.t;v.poster=`videos/${w.id}.jpg`;v.src=`videos/${w.id}.mp4`;v.play().catch(()=>{})};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;dlg.showModal();run();show(FILMS.findIndex(w=>w.id===b.dataset.open))});
 $('#x').onclick=()=>dlg.close();$('#pv').onclick=()=>show(at-1);$('#nt').onclick=()=>show(at+1);
 dlg.addEventListener('close',()=>{v.pause();v.removeAttribute('src');v.load();run()});
 dlg.addEventListener('click',e=>{if(e.target.classList.contains('view'))dlg.close()});
