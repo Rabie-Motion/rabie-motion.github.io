@@ -78,7 +78,7 @@ h1{font-size:clamp(34px,4.5vw,62px)}
 
 .head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(32px,4.5vw,60px)}
 .work{background:#0B0D15;color:#fff}
-.row{display:grid;align-items:start;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.9vw,28px)}
+.row{display:grid;align-items:start;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
 .card{display:block;width:100%;text-align:start}
 .shot{display:block;position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#0005}
 .shot video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
@@ -119,6 +119,7 @@ dialog::backdrop{background:#06070bf0}
 .meet b{right:74px;left:6px;bottom:38px;font-size:17px;line-height:1.3;white-space:nowrap}.meet small{font-size:13px;line-height:1.4}
 .head,.end .in{grid-template-columns:minmax(0,1fr)}
 }
+@media(max-width:1000px){.row{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:640px){.row{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 14px}.card:first-child:nth-last-child(odd){grid-column:1/-1}
 }
 @media(max-width:900px){
@@ -194,6 +195,7 @@ dialog::backdrop{background:#06070bf0}
 const PHONE='201098308315', SHOW='+20 109 830 8315', HELLO='السلام عليكم ربيع، شاهدت أعمالك وأريد عمل فيديو.';
 // فيديو جديد = سطر جديد هنا، ومعه ثلاثة ملفات في مجلد videos: id.mp4 و id_loop.mp4 و id.jpg
 const WORK=[
+ {id:'nafs',t:'قصة مرسومة',d:'تدريب شخصي على صوت ياسر الحزيمي: كاميرا واحدة تمشي بين الرسوم مع كل كلمة.'},
  {id:'nahj',t:'ريل من بودكاست',d:'تدريب شخصي على مقطع من بودكاست نهج، قناة أربعة (CC BY): كل جملة لها مشهد.'},
  {id:'before_after',t:'قبل المونتاج وبعده',d:'تدريب شخصي: المقطع الخام والنسخة النهائية معًا، وتحتهما التايم لاين الحقيقي.'},
  {id:'promo',t:'فيديو بدون كاميرا',d:'إعلان عن خدمتي، بدون تصوير ولا لقطة واحدة.'},
